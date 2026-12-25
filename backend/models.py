@@ -28,4 +28,5 @@ class LeadAnalytics(BaseModel):
     follow_up_required: bool = False
     objections_raised: list[str] = []
     escalated_to_human: bool = False
+    interest_level: Optional[str] = None
     conversation_summary: Optional[str] = None
