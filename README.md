@@ -74,13 +74,13 @@ northstar-ai-agent/
 │   ├── main.py              # FastAPI app — all routes
 │   ├── agent.py             # Agentic loop — Gemini + tool call handling
 │   ├── tools.py             # Tool definitions + simulated implementations
-│   ├── session_store.py     # In-memory conversation history per session
+│   ├── session_store.py     # SQLite-backed conversation history per session
 │   ├── analytics.py         # Post-conversation lead analytics generator
 │   ├── models.py            # Pydantic request/response schemas
 │   └── config.py            # Environment variable loader
 │
 ├── prompts/
-│   └── v1_system_prompt.md  # System prompt — agent identity, facts, conversation flow
+│   └── 1st_system_prompt.md  # System prompt — agent identity, facts, conversation flow
 │
 ├── frontend/
 │   ├── index.html           # Chat UI
@@ -226,7 +226,7 @@ Or test the API directly at `http://127.0.0.1:8000/docs`
 ---
 ## Known Limitations
 
-- SQLite DB is ephemeral on Render free tier — resets on every redeploy (one-line fix: swap DB_PATH to a hosted Postgres/Supabase connection string)
+- SQLite DB is ephemeral on Render free tier — resets on every redeploy 
 - Gemini free tier rate limits cause occasional response failures — retry logic implemented, paid tier recommended for production
 - No rate limiting on API endpoints (planned)
 - No authentication on session endpoints — any client can clear any session by ID
