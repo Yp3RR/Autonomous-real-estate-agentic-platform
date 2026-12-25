@@ -2,9 +2,11 @@ from google import genai
 from google.genai import types
 from backend.config import GEMINI_API_KEY, MODEL_NAME
 from backend.session_store import get_history
+from logger import get_logger, log_analytics
 import json
 
 client = genai.Client(api_key=GEMINI_API_KEY)
+logger = get_logger()
 
 ANALYTICS_PROMPT = """
 You are a real estate CRM system. Analyze the conversation history and extract lead data.
@@ -86,4 +88,5 @@ def generate_analytics(session_id: str) -> dict:
 
     data = json.loads(raw)
     data["session_id"] = session_id
+    log_analytics(logger, session_id, data)
     return data
