@@ -218,7 +218,7 @@ Or test the API directly at `http://127.0.0.1:8000/docs`
 ---
 ## Key Assumptions
 
-- Session memory is persisted to SQLite — restarting the server on free-tier hosting clears the DB (use hosted DB like Supabase for production)
+- Session memory is persisted to SQLite — restarting the server on free-tier hosting clears the DB 
 - Booking and availability are simulated — no real calendar or CRM integration
 - The agent never reveals it is an AI unless directly and sincerely asked
 - All project facts (pricing, area, amenities) are sourced only from the system prompt — no external data fetch
@@ -227,12 +227,20 @@ Or test the API directly at `http://127.0.0.1:8000/docs`
 ## Known Limitations
 
 - SQLite DB is ephemeral on Render free tier — resets on every redeploy 
-- Gemini free tier rate limits cause occasional response failures — retry logic implemented, paid tier recommended for production
-- No rate limiting on API endpoints (planned)
+- Gemini free tier rate limits cause occasional response failures — retry logic implemented as a partial mitigation
 - No authentication on session endpoints — any client can clear any session by ID
 - Analytics generation makes an additional Gemini API call — adds ~2s latency
 
 ---
+
+### Future Scope
+- Migrate session storage from SQLite to a hosted Postgres/Supabase instance so conversation history survives redeploys
+- Explore an alternate free-tier LLM provider (e.g. Groq) to reduce reliance on a single provider's rate limits, without moving to a paid tier
+- Add rate limiting on /chat and /analytics endpoints
+- Add authentication/session ownership checks so a session can only be cleared by its owner
+- Real calendar/CRM integration for live slot checking and booking — attempted earlier; reverted because [your reason here]
+
+ ---
 
 ## AI Tools Used
 
