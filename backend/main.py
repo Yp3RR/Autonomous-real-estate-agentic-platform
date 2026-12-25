@@ -29,6 +29,10 @@ app.add_middleware(
 def root():
     return FileResponse("frontend/index.html")
 
+@app.get("/onboarding.html")
+def onboarding():
+    return FileResponse("frontend/onboarding.html")
+
 
 @app.get("/style.css")
 def get_css():
