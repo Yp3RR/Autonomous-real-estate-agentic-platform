@@ -2,5 +2,6 @@ fastapi>=0.141.0
 uvicorn[standard]>=0.52.0
 python-dotenv>=1.2.0
 pydantic>=2.13.0
-google-genai>=2.19.0
+#google-genai>=2.19.0
 python-multipart>=0.0.9
+groq>=1.7.0
