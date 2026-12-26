@@ -1,6 +1,4 @@
-from google import genai
 from groq import Groq
-from google.genai import types
 from backend.config import GROQ_API_KEY, MODEL_NAME
 from backend.session_store import get_history
 from logger import get_logger, log_analytics
