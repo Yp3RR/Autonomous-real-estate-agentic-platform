@@ -1,11 +1,12 @@
 from google import genai
+from groq import Groq
 from google.genai import types
-from backend.config import GEMINI_API_KEY, MODEL_NAME
+from backend.config import GROQ_API_KEY, MODEL_NAME
 from backend.session_store import get_history
 from logger import get_logger, log_analytics
 import json
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
 logger = get_logger()
 
 ANALYTICS_PROMPT = """
@@ -65,20 +66,15 @@ def generate_analytics(session_id: str) -> dict:
         text = msg["parts"][0] if msg["parts"] else ""
         conversation_text += f"{role}: {text}\n\n"
 
-    response = client.models.generate_content(
+    response = client.chat.completions.create(
         model=MODEL_NAME,
-        contents=[
-            types.Content(
-                role="user",
-                parts=[types.Part(text=f"Analyze this conversation:\n\n{conversation_text}")]
-            )
-        ],
-        config=types.GenerateContentConfig(
-            system_instruction=ANALYTICS_PROMPT,
-        )
+        messages=[
+            {"role": "system", "content": ANALYTICS_PROMPT},
+            {"role": "user", "content": f"Analyze this conversation:\n\n{conversation_text}"}
+        ]
     )
 
-    raw = response.candidates[0].content.parts[0].text.strip()
+    raw = response.choices[0].message.content.strip()
 
     if raw.startswith("```"):
         raw = raw.split("```")[1]
