@@ -238,7 +238,7 @@ Or test the API directly at `http://127.0.0.1:8000/docs`
 - Explore an alternate free-tier LLM provider (e.g. Groq) to reduce reliance on a single provider's rate limits, without moving to a paid tier
 - Add rate limiting on /chat and /analytics endpoints
 - Add authentication/session ownership checks so a session can only be cleared by its owner
-- Real calendar/CRM integration for live slot checking and booking — attempted earlier; reverted because [your reason here]
+- Real calendar/CRM integration for live slot checking and booking — attempted earlier; reverted because the issue wass that google_auth_oauthlib is automatically generating a PKCE verifier regardless of what I set. Tried bypassing but failed, this will be re-attempted
 
  ---
 
