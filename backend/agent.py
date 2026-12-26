@@ -1,6 +1,3 @@
-from google import genai
-from google.genai import types
-from google.genai.types import FunctionCallingConfigMode
 from groq import Groq
 from backend.config import GROQ_API_KEY, MODEL_NAME
 from backend.session_store import get_history, add_message
